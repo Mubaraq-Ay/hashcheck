@@ -1,6 +1,7 @@
 package main
 
 import (
+	"crypto/sha256"
 	"fmt"
 	"os"
 )
@@ -18,5 +19,6 @@ func main() {
 		os.Exit(1)
 	}
 
-	fmt.Println(len(contents))
+	hash := sha256.Sum256(contents)
+	fmt.Printf("%x\n", hash)
 }
