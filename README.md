@@ -1,6 +1,6 @@
 # Hashcheck
 
-Hashcheck is a Go command-line tool that calculates SHA-256 hashes and compares files by their hashes. It uses only the Go standard library.
+Hashcheck is a Go command-line tool that calculates SHA-256 hashes, saves them to checksum files, and compares files by their hashes. It uses only the Go standard library.
 
 ## Install
 
@@ -9,6 +9,8 @@ With Go 1.27.1 or later, open PowerShell or Git Bash in the project folder and r
 ```powershell
 go install .
 ```
+
+Run `go install .` again after pulling changes to update an existing installation.
 
 Go installs `hashcheck.exe` in `GOBIN`. If `go env GOBIN` prints a blank line, the executable goes in the `bin` folder under `go env GOPATH`, usually `%USERPROFILE%\go\bin`.
 
@@ -61,6 +63,8 @@ hashcheck compare report.pdf copy.pdf
 
 The comparison prints `Files match.` if the hashes are equal or `Files differ.` if they differ. Quote paths that contain spaces.
 
+### Save a checksum
+
 Save a checksum alongside its source file:
 
 ```powershell
@@ -68,3 +72,5 @@ hashcheck save report.pdf
 ```
 
 This creates `report.pdf.sha256` with the hash on one line and prints the checksum file's path. If the checksum file already exists, the command exits with an error and preserves it.
+
+To check the file later, run `hashcheck report.pdf` and compare the output with the saved hash in `report.pdf.sha256`.
