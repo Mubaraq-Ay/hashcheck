@@ -12,5 +12,11 @@ func main() {
 	}
 
 	filename := os.Args[1]
-	fmt.Println(filename)
+	contents, err := os.ReadFile(filename)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "Could not read the file:", err)
+		os.Exit(1)
+	}
+
+	fmt.Println(len(contents))
 }
